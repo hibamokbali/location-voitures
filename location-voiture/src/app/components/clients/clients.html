@@ -1,0 +1,84 @@
+<div class="container-fluid p-0">
+  <!-- Navbar Admin -->
+  <nav class="navbar navbar-dark bg-dark px-4 mb-4 shadow">
+    <span class="navbar-brand fw-bold fs-4">
+      <i class="bi bi-car-front-fill me-2 text-warning"></i>AutoLoc Admin
+    </span>
+    <div class="d-flex gap-2">
+      <a routerLink="/dashboard" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-speedometer2 me-1"></i>Dashboard
+      </a>
+      <a routerLink="/cars" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-car-front me-1"></i>Voitures
+      </a>
+      <a routerLink="/reservations" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-calendar-check me-1"></i>Réservations
+      </a>
+      <a routerLink="/clients" class="btn btn-outline-warning btn-sm">
+        <i class="bi bi-people me-1"></i>Clients
+      </a>
+      <button class="btn btn-danger btn-sm" (click)="logout()">
+        <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 class="fw-bold mb-4">
+      <i class="bi bi-people me-2 text-warning"></i>
+      Gestion des clients
+    </h2>
+
+    <div class="card border-0 shadow" style="border-radius: 15px; overflow: hidden">
+      <table class="table table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Inscription</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(client of clients; track client.code) {
+          <tr>
+            <td class="fw-bold">
+              <i class="bi bi-person-circle me-1 text-warning"></i>
+              {{ client.nom }} {{ client.prenom }}
+            </td>
+            <td>{{ client.email }}</td>
+            <td>{{ client.telephone }}</td>
+            <td>{{ client.dateInscreption }}</td>
+            <td>
+              @if(client.actif) {
+              <span class="badge bg-success">Actif</span>
+              } @else {
+              <span class="badge bg-danger">Désactivé</span>
+              }
+            </td>
+            <td class="d-flex gap-2">
+              <button
+                class="btn btn-sm"
+                [class.btn-warning]="client.actif"
+                [class.btn-success]="!client.actif"
+                (click)="activerDesactiver(client.code)"
+              >
+                @if(client.actif) {
+                <i class="bi bi-lock"></i>
+                } @else {
+                <i class="bi bi-unlock"></i>
+                }
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="delete(client.code)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

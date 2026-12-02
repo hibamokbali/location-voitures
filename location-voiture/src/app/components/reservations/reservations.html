@@ -1,0 +1,102 @@
+<div class="container-fluid p-0">
+  <!-- Navbar Admin -->
+  <nav class="navbar navbar-dark bg-dark px-4 mb-4 shadow">
+    <span class="navbar-brand fw-bold fs-4">
+      <i class="bi bi-car-front-fill me-2 text-warning"></i>AutoLoc Admin
+    </span>
+    <div class="d-flex gap-2">
+      <a routerLink="/dashboard" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-speedometer2 me-1"></i>Dashboard
+      </a>
+      <a routerLink="/cars" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-car-front me-1"></i>Voitures
+      </a>
+      <a routerLink="/reservations" class="btn btn-outline-warning btn-sm">
+        <i class="bi bi-calendar-check me-1"></i>Réservations
+      </a>
+      <a routerLink="/clients" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-people me-1"></i>Clients
+      </a>
+      <button class="btn btn-danger btn-sm" (click)="logout()">
+        <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 class="fw-bold mb-4">
+      <i class="bi bi-calendar-check me-2 text-warning"></i>
+      Gestion des réservations
+    </h2>
+
+    <div class="card border-0 shadow" style="border-radius: 15px; overflow: hidden">
+      <table class="table table-hover mb-0">
+        <thead style="background: linear-gradient(135deg, #212529, #343a40)">
+          <tr class="text-white">
+            <th>ID</th>
+            <th>Client</th>
+            <th>Voiture</th>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Montant</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(r of reservations; track r.id) {
+          <tr>
+            <td>
+              <span class="badge bg-secondary">#{{ r.id }}</span>
+            </td>
+            <td>
+              <i class="bi bi-person-circle me-1"></i>
+              {{ r.client.nom }} {{ r.client.prenom }}
+            </td>
+            <td>
+              <i class="bi bi-car-front me-1"></i>
+              {{ r.car.marque }} {{ r.car.modele }}
+            </td>
+            <td>{{ r.dateDebut }}</td>
+            <td>{{ r.dateFin }}</td>
+            <td class="text-success fw-bold">{{ r.montantTotal }} DT</td>
+            <td>
+              <span
+                class="badge rounded-pill"
+                [class.bg-warning]="r.statut === 'enAttente'"
+                [class.bg-success]="r.statut === 'confirmee'"
+                [class.bg-primary]="r.statut === 'enCours'"
+                [class.bg-secondary]="r.statut === 'terminee'"
+                [class.bg-danger]="r.statut === 'annulee'"
+              >
+                {{ r.statut }}
+              </span>
+            </td>
+            <td>
+              @if(r.statut === 'enAttente') {
+              <button
+                class="btn btn-sm btn-success me-1"
+                (click)="changerStatut(r.id, 'confirmee')"
+              >
+                <i class="bi bi-check"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="changerStatut(r.id, 'annulee')">
+                <i class="bi bi-x"></i>
+              </button>
+              } @if(r.statut === 'confirmee') {
+              <button class="btn btn-sm btn-primary" (click)="changerStatut(r.id, 'enCours')">
+                <i class="bi bi-play"></i>
+              </button>
+              } @if(r.statut === 'enCours') {
+              <button class="btn btn-sm btn-secondary" (click)="changerStatut(r.id, 'terminee')">
+                <i class="bi bi-stop"></i>
+              </button>
+              }
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
